@@ -3112,6 +3112,35 @@
             line-height: 1.4;
             font-weight: 300;
         }
+        .form-consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 4px 0 18px 0;
+            font-size: 0.82rem;
+            color: #666;
+            line-height: 1.45;
+            font-weight: 300;
+        }
+        .form-consent input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            accent-color: var(--color-accent, #b9a891);
+            cursor: pointer;
+        }
+        .form-consent label {
+            cursor: pointer;
+        }
+        .form-consent a {
+            color: var(--color-text);
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+        .form-consent a:hover {
+            color: var(--color-accent-hover, #8b7355);
+        }
         .meeting-badge {
             display: inline-block;
             padding: 4px 10px;
@@ -5376,6 +5405,11 @@
                         <textarea name="client_message" placeholder="Район участка / кадастровый номер или пара слов о задаче (опционально)"></textarea>
                     </div>
 
+                    <div class="form-consent">
+                        <input type="checkbox" id="privacyConsent" name="privacy_consent" required>
+                        <label for="privacyConsent">Я даю <a href="javascript:void(0)" onclick="event.preventDefault(); event.stopPropagation(); openArticleModal('modal-consent');">согласие на обработку персональных данных</a> в соответствии с <a href="javascript:void(0)" onclick="event.preventDefault(); event.stopPropagation(); openArticleModal('modal-privacy');">Политикой конфиденциальности</a>.</label>
+                    </div>
+
                     <button type="submit" class="submit-btn">Оставить заявку</button>
                     <div class="form-disclaimer">Первичная консультация носит ознакомительный характер и не накладывает финансовых обязательств.</div>
                 </form>
@@ -5409,7 +5443,7 @@
     </div>
     
     <footer>
-        <p>© 2026 ОЛЕГ ЗАХАРОВ | АРХИТЕКТОР. Все права защищены.</p>
+        <p>© 2026 ОЛЕГ ЗАХАРОВ | АРХИТЕКТОР. Все права защищены • <a href="javascript:void(0)" onclick="openArticleModal('modal-privacy')" style="color: inherit; text-decoration: underline; opacity: 0.75;">Политика конфиденциальности</a></p>
     </footer>
 
     <!-- MODALS -->
@@ -7619,6 +7653,50 @@
     </div>
 
 
+
+    <!-- МОДАЛЬНОЕ ОКНО: ПОЛИТИКА В ОТНОШЕНИИ ОБРАБОТКИ ПЕРСОНАЛЬНЫХ ДАННЫХ (152-ФЗ) -->
+    <div id="modal-privacy" class="article-modal">
+        <span class="article-close-btn" onclick="closeArticleModal('modal-privacy')">&times;</span>
+        <div class="article-modal-container">
+            <div class="article-header">
+                <span class="section-label">Конфиденциальность и безопасность</span>
+                <h2>Политика в отношении обработки персональных данных</h2>
+                <p>Настоящая политика определяет порядок обработки и защиты персональной информации пользователей сайта zakharov-dom.ru в соответствии с Федеральным законом РФ № 152-ФЗ «О персональных данных».</p>
+            </div>
+
+            <p><strong>1. Общие положения</strong><br>
+            Настоящая Политика действует в отношении информации, которую сайт zakharov-dom.ru (оператор: архитектор Захаров Олег Игоревич, г. Калининград) получает от пользователей при посещении сайта и отправке формы заявки на консультацию.</p>
+
+            <p><strong>2. Состав и цели обрабатываемых данных</strong><br>
+            Сайт собирает только те данные, которые пользователь добровольно указывает в форме заявки: имя, контактный номер телефона и текстовый комментарий к задаче (при наличии). Данные используются исключительно для обратной связи с пользователем, консультации по вопросам архитектурного проектирования и согласования встречи. Данные не передаются третьим лицам и не используются для рекламных рассылок.</p>
+
+            <p><strong>3. Файлы cookie и сервис веб-аналитики Яндекс.Метрика</strong><br>
+            Для анализа посещаемости и улучшения работы сайта используется сервис веб-аналитики Яндекс.Метрика (ООО «ЯНДЕКС»). Сервис автоматически собирает обезличенные технические данные о посещении (файлы cookie, сведения о браузере, устройстве и IP-адрес). Пользователь может в любой момент ограничить или отключить приём файлов cookie в настройках своего браузера.</p>
+
+            <p><strong>4. Хранение, защита и отзыв согласия</strong><br>
+            Оператор принимает необходимые меры для защиты персональной информации от неправомерного доступа и хранит её не дольше срока, необходимого для достижения целей обработки. Пользователь может в любой момент запросить уточнение, удаление данных или отозвать согласие на их обработку, написав на электронную почту <a href="mailto:zakharovdom.art@gmail.com">zakharovdom.art@gmail.com</a> или позвонив по телефону +7 (977) 081-80-50.</p>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО: СОГЛАСИЕ НА ОБРАБОТКУ ПЕРСОНАЛЬНЫХ ДАННЫХ -->
+    <div id="modal-consent" class="article-modal">
+        <span class="article-close-btn" onclick="closeArticleModal('modal-consent')">&times;</span>
+        <div class="article-modal-container">
+            <div class="article-header">
+                <span class="section-label">Федеральный закон № 152-ФЗ</span>
+                <h2>Согласие на обработку персональных данных</h2>
+                <p>Текст согласия, предоставляемого пользователем при отправке заявки на консультацию на сайте zakharov-dom.ru.</p>
+            </div>
+
+            <p>Проставляя отметку (галочку) в соответствующем поле формы на сайте zakharov-dom.ru и нажимая кнопку «Оставить заявку», я свободно, своей волей и в своём интересе даю согласие архитектору Захарову Олегу Игоревичу (г. Калининград, электронная почта: zakharovdom.art@gmail.com) на обработку моих персональных данных: имени, номера телефона и сведений, указанных в комментарии к заявке.</p>
+
+            <p><strong>Цель обработки:</strong> связь со мной для ответа на обращение, проведения первичной консультации по проектированию и организации встречи.</p>
+
+            <p><strong>Перечень действий:</strong> сбор, запись, систематизация, хранение, уточнение, использование и удаление данных. Персональные данные не передаются третьим лицам в рекламных целях.</p>
+
+            <p><strong>Срок действия и отзыв:</strong> согласие действует до достижения целей обработки или до момента его отзыва. Согласие может быть отозвано мной в любой момент путём направления уведомления на адрес электронной почты <a href="mailto:zakharovdom.art@gmail.com">zakharovdom.art@gmail.com</a>.</p>
+        </div>
+    </div>
 
     <!-- FULLSCREEN PHOTO LIGHTBOX С ВОЗМОЖНОСТЬЮ ЛИСТАТЬ -->
     <div id="photoLightbox" class="photo-lightbox" onclick="closePhotoLightbox(event)">
